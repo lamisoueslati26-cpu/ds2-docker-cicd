@@ -1,0 +1,6 @@
+services:
+  web:
+    build: .
+    container_name: ds2-mini-site
+    ports:
+      - "8080:80"
