@@ -1,0 +1,33 @@
+name: CI Docker
+
+on:
+  push:
+    branches: [ "main", "develop" ]
+  pull_request:
+    branches: [ "main", "develop" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout du code
+        uses: actions/checkout@v4
+
+      - name: Vérifier les fichiers du site
+        run: |
+          test -f html/index.html
+          test -f css/style.css
+          test -f js/script.js
+
+      - name: Vérifier le Dockerfile
+        run: test -f Dockerfile
+
+      - name: Construire l'image Docker
+        run: docker build -t ds2-mini-site .
+
+      - name: Tester le lancement du conteneur
+        run: |
+          docker run -d -p 8080:80 --name ds2-test ds2-mini-site
+          sleep 5
+          docker ps
